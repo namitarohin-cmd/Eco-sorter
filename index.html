@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Eco-Sorter 🗑️</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f0fff0; }
+    h1 { color: #2e7d32; }
+    .bin { width: 100px; height: 120px; border: 3px solid #333; display: inline-block; margin: 20px; border-radius: 10px; }
+    #plastic { background: #2196f3; }
+    #paper { background: #ffeb3b; }
+    #glass { background: #8bc34a; }
+    #organic { background: #795548; color: white; }
+    .item { font-size: 30px; cursor: grab; margin: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Eco-Sorter 🗑️</h1>
+  <p>Drag the waste into the correct bin!</p>
+
+  <div id="items">
+    <div class="item" draggable="true" data-type="plastic">🍼 Plastic Bottle</div>
+    <div class="item" draggable="true" data-type="paper">📄 Paper</div>
+    <div class="item" draggable="true" data-type="glass">🍾 Glass Bottle</div>
+    <div class="item" draggable="true" data-type="organic">🍌 Banana Peel</div>
+  </div>
+
+  <div id="bins">
+    <div class="bin" id="plastic">Plastic</div>
+    <div class="bin" id="paper">Paper</div>
+    <div class="bin" id="glass">Glass</div>
+    <div class="bin" id="organic">Organic</div>
+  </div>
+
+  <p id="score">Score: 0</p>
+
+  <script>
+    let score = 0;
+    const items = document.querySelectorAll(".item");
+    const bins = document.querySelectorAll(".bin");
+
+    items.forEach(item => {
+      item.addEventListener("dragstart", e => {
+        e.dataTransfer.setData("type", item.dataset.type);
+      });
+    });
+
+    bins.forEach(bin => {
+      bin.addEventListener("dragover", e => e.preventDefault());
+      bin.addEventListener("drop", e => {
+        const type = e.dataTransfer.getData("type");
+        if (bin.id === type) {
+          score += 10;
+          document.getElementById("score").innerText = "Score: " + score;
+          alert("✅ Correct! " + type + " sorted.");
+        } else {
+          score -= 5;
+          document.getElementById("score").innerText = "Score: " + score;
+          alert("❌ Wrong bin! Try again.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
